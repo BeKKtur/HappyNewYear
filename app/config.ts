@@ -1,5 +1,5 @@
 export const config = {
-  recipient: 'прекрасная',
+  recipient: 'милая',
   salutation: 'С наступающим Новым годом',
   year: 2027,
   audio: '/audio/newy.mp3',
