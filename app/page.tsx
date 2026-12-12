@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { config, readLocal, saveLocal } from './config';
-import { Fir, Present, Snow, Sparks } from './decoration';
+import { Fir, OpeningGift, Present, Snow, Sparks } from './decoration';
 import { Games } from './games';
 
 function Countdown() {
@@ -217,7 +217,7 @@ export default function Home() {
 
   useEffect(() => {
     if (stage !== 'opening') return;
-    const timer = setTimeout(() => setStage('inside'), reduced ? 150 : 1980);
+    const timer = setTimeout(() => setStage('inside'), reduced ? 150 : 2500);
     return () => clearTimeout(timer);
   }, [stage, reduced]);
   useEffect(() => {
@@ -255,8 +255,14 @@ export default function Home() {
       <div className="intro-scene">
         <div className="edition"><span/> <span aria-hidden="true">✦</span> Новый год · {config.year} <span aria-hidden="true">✦</span> <span/></div>
         <h1>{config.intro} <em>{config.introAccent}</em></h1>
-        <button className="intro-open" disabled={stage === 'opening'} onClick={() => {play(); sound('open'); setStage('opening');}}>
-          <span className="gift-stage"><span className="orbit" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span><span className="gift-camera"><Present opening={stage === 'opening'}/></span></span>
+        <button className="intro-open" disabled={stage === 'opening'} onClick={event => {
+          const camera = event.currentTarget.querySelector<HTMLElement>('.gift-camera');
+          if (camera) camera.style.setProperty('--dive-offset', `${window.innerHeight / 2 - camera.getBoundingClientRect().top}px`);
+          play();
+          sound('open');
+          setStage('opening');
+        }}>
+          <span className="gift-stage"><span className="orbit" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span><OpeningGift opening={stage === 'opening'}/></span>
           <span className="gold-button"><span aria-hidden="true">✧</span> Нажми, чтобы открыть подарок</span>
         </button>
         <span className="intro-tail" aria-hidden="true">✧</span>

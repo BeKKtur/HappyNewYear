@@ -23,9 +23,28 @@ export function Sparks({ firework = false, delay = 0, rising = false }: { firewo
 
 export function Present({ opening = false, color = '#8b192d', small = false }: { opening?: boolean; color?: string; small?: boolean }) {
   return <span aria-hidden="true" className={`present ${small ? 'small' : ''} ${opening ? 'opening' : ''}`} style={vars({'--wrapping': color})}>
-    <span className="gift-glow"/><span className="gift-mouth"/><span className="gift-body"/>
+    <span className="gift-glow"/><span className="gift-body"/>
     <span className="gift-lid"><span className="bow"><i/><i/><b/><em/><em/></span></span>
     {opening && <Sparks delay={small ? 0 : .68} rising={!small}/>}
+  </span>;
+}
+
+const boxSides = ['front', 'right', 'back', 'left'];
+
+export function OpeningGift({ opening }: { opening: boolean }) {
+  return <span className="gift-camera" aria-hidden="true">
+    <span className="gift-depth">
+      <span className="gift-volume">
+        <span className="gift-floor"/>
+        {boxSides.map(side => <span key={side} className={`gift-wall gift-wall-${side}`}/>)}
+        <span className="gift-cover">
+          <span className="gift-cover-top"/>
+          {boxSides.map(side => <span key={side} className={`gift-wall gift-wall-${side}`}/>)}
+          <span className="gift-cover-bow"><span className="bow"><i/><i/><b/><em/><em/></span></span>
+        </span>
+      </span>
+    </span>
+    {opening && <Sparks delay={.65} rising/>}
   </span>;
 }
 
