@@ -220,11 +220,25 @@ h1 em { display:inline-block; font-weight:400; color:#f2cf92; font-style:italic 
 .letter-section .secret-star, .globe-section .secret-star { right:auto; left:2% }
 .wish-strip {
   position:sticky; top:calc(var(--masthead-height) + 1px); z-index:2;
+  isolation:isolate;
   display:flex; align-items:center; justify-content:center; padding:8px 10px; gap:clamp(8px,3vw,32px);
-  min-height:var(--wish-height); color:var(--gold); border-block:1px solid var(--line);
-  background:linear-gradient(105deg,#300f17,#411923,#300f17);
+  min-height:var(--wish-height); color:var(--gold);
 }
-.wish-strip p { color:var(--ivory); font:italic clamp(1.08rem,3.4vw,2rem)/1.25 var(--serif); text-align:center; text-wrap:balance }
+.wish-strip::before {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#2d0e18a6 13%,#431b258f 50%,#2d0e18a6 87%,transparent);
+  backdrop-filter:blur(7px);
+  mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent);
+}
+.wish-strip::after {
+  content:''; position:absolute; inset:auto 0 0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,#e4b97359,transparent);
+}
+.wish-strip > span { flex:none; opacity:.75; text-shadow:0 0 12px #e4b97375 }
+.wish-strip p {
+  color:var(--ivory); font:italic clamp(1.08rem,3.4vw,2rem)/1.25 var(--serif);
+  text-align:center; text-wrap:balance; text-shadow:0 1px 7px #180609;
+}
 .section-knot { display:block; color:var(--gold); font-size:.95rem; margin-bottom:17px }
 .letter-wrap { display:grid; justify-items:center; margin:clamp(68px,11vw,96px) auto 0 }
 .envelope {
